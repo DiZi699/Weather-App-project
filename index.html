@@ -12,15 +12,26 @@
         <button id="searchBtn">Знайти</button>
         <div id="result">
             <ul id="parameters">
-                <li id="speed">Скорость ветра</li>
-                <li id="wind">Порыв ветра</li>
+                <li id="speed">
+                    <div id="speedTitle">Скорость ветра</div>
+                    <div class="speedData">1 день:</div>
+                    <div class="speedData">2 день:</div>
+                    <div class="speedData">3 день:</div>
+                </li>
+                <li id="wind">
+                    <div class="gustsTitle">Порыв ветра</div>
+                    <div class="gustsData"></div>
+                    <div class="gustsData"></div>
+                    <div class="gustsData"></div>
+                </li>
                 <li id="glasses">Шкала Бофорта(Балы)</li>
             </ul>
-            <ul id="days">
-                <li>1</li>
-                <li>2</li>
-                <li>3</li>
-            </ul>
+            <!-- <ul id="days">
+                <div>День</div>
+                <li id="firstDay">1</li>
+                <li id="secondDay">2</li>
+                <li id="thirdDay">3</li>
+            </ul> -->
             <div id="dataList"></div>
         </div>
     </body>
