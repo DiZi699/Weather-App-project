@@ -1,0 +1,31 @@
+#result {
+    margin-top: 20px;
+    max-width: 600px;
+}
+
+#parameters {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    border: 1px solid #ccc;
+    row-gap: 20px;
+}
+
+/* каждый <li> — как ячейка таблицы */
+#parameters li {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border-right: 1px solid #ccc;
+}
+
+/* убрать правую границу у последнего элемента */
+#parameters li:last-child {
+    border-right: none;
+}
+
+#days {
+    list-style: none;
+}
