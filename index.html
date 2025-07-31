@@ -11,12 +11,13 @@
         <input id="inpt" type="text" placeholder="Введіть місто..." />
         <button id="searchBtn">Знайти</button>
         <div id="result">
+            <ul id="days"></ul>
             <ul id="parameters">
                 <li id="speed">
                     <div id="speedTitle">Скорость ветра</div>
-                    <div class="speedData">1 день:</div>
-                    <div class="speedData">2 день:</div>
-                    <div class="speedData">3 день:</div>
+                    <div class="speedData"></div>
+                    <div class="speedData"></div>
+                    <div class="speedData"></div>
                 </li>
                 <li id="wind">
                     <div class="gustsTitle">Порыв ветра</div>
@@ -24,14 +25,13 @@
                     <div class="gustsData"></div>
                     <div class="gustsData"></div>
                 </li>
-                <li id="glasses">Шкала Бофорта(Балы)</li>
+                <li id="glasses">
+                    Шкала Бофорта(Балы)
+                    <div class="glassesData"></div>
+                    <div class="glassesData"></div>
+                    <div class="glassesData"></div>
+                </li>
             </ul>
-            <!-- <ul id="days">
-                <div>День</div>
-                <li id="firstDay">1</li>
-                <li id="secondDay">2</li>
-                <li id="thirdDay">3</li>
-            </ul> -->
             <div id="dataList"></div>
         </div>
     </body>

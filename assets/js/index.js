@@ -2,10 +2,10 @@ const input = document.querySelector("#inpt");
 const resultField = document.querySelector("#result");
 const searchBtn = document.querySelector("#searchBtn");
 const [speed, wind, glasses] = document.querySelectorAll("li");
-const uldays = document.querySelector("#days");
-const [firstDay, secondDay, thirdDay] = document.querySelectorAll("#days>li");
 const speedDataBlocks = document.querySelectorAll(".speedData");
 const gustsDataBlocks = document.querySelectorAll(".gustsData");
+const glassesDataBlocks = document.querySelectorAll(".glassesData");
+const daysBlocks = document.querySelector("#days");
 
 searchBtn.addEventListener("click", searchTown);
 
@@ -15,7 +15,23 @@ function searchTown(e) {
     )
         .then((u) => u.json())
         .then((d) => {
-            const city = d.results?.[0];
+            const city = d.results[0];
+            function getBeaufortScale(speedMs) {
+                const speedKmh = speedMs * 3.6;
+                if (speedKmh < 1) return { scale: 0, color: "#e7f3fe" };
+                if (speedKmh <= 5) return { scale: 1, color: "#d4f1c5" };
+                if (speedKmh <= 11) return { scale: 2, color: "#b0e57c" };
+                if (speedKmh <= 19) return { scale: 3, color: "#ffe57f" };
+                if (speedKmh <= 28) return { scale: 4, color: "#ffcc66" };
+                if (speedKmh <= 38) return { scale: 5, color: "#ffa07a" };
+                if (speedKmh <= 49) return { scale: 6, color: "#ff7f50" };
+                if (speedKmh <= 61) return { scale: 7, color: "#ff6347" };
+                if (speedKmh <= 74) return { scale: 8, color: "#ff4500" };
+                if (speedKmh <= 88) return { scale: 9, color: "#e63946" };
+                if (speedKmh <= 102) return { scale: 10, color: "#d00000" };
+                if (speedKmh <= 117) return { scale: 11, color: "#9b0000" };
+                return { scale: 12, color: "#7f0000" };
+            }
             if (city) {
                 const { latitude: lat, longitude: lon } = city;
 
@@ -29,9 +45,16 @@ function searchTown(e) {
 
                         maxSpeed.forEach((value, i) => {
                             if (speedDataBlocks[i]) {
-                                speedDataBlocks[
+                                speedDataBlocks[i].textContent = `${value} м/с`;
+                            }
+                            if (glassesDataBlocks[i]) {
+                                const { scale, color } =
+                                    getBeaufortScale(value);
+                                glassesDataBlocks[
                                     i
-                                ].textContent += ` ${value} м/с`;
+                                ].textContent = `${scale} балл`;
+                                glassesDataBlocks[i].style.backgroundColor =
+                                    color;
                             }
                         });
 
@@ -39,7 +62,7 @@ function searchTown(e) {
                             if (gustsDataBlocks[i]) {
                                 gustsDataBlocks[
                                     i
-                                ].textContent += ` ${value} м/с`;
+                                ].textContent = ` ${value} м/с`;
                             }
                         });
                     });
