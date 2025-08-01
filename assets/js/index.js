@@ -1,12 +1,16 @@
 const input = document.querySelector("#inpt");
 const resultField = document.querySelector("#result");
 const searchBtn = document.querySelector("#searchBtn");
-const [speed, wind, glasses] = document.querySelectorAll("li");
-const speedDataBlocks = document.querySelectorAll(".speedData");
-const gustsDataBlocks = document.querySelectorAll(".gustsData");
-const glassesDataBlocks = document.querySelectorAll(".glassesData");
 const daysBlocks = document.querySelector("#days");
-
+function createDataBlocks(className, text, backgroundColor) {
+    const div = document.createElement("div");
+    div.className = className;
+    div.textContent = text;
+    if (backgroundColor) {
+        div.style.backgroundColor = backgroundColor;
+    }
+    return div;
+}
 searchBtn.addEventListener("click", searchTown);
 
 function searchTown(e) {
@@ -42,29 +46,41 @@ function searchTown(e) {
                     .then((d) => {
                         const maxSpeed = d.daily.wind_speed_10m_max;
                         const maxGusts = d.daily.wind_gusts_10m_max;
-
-                        maxSpeed.forEach((value, i) => {
-                            if (speedDataBlocks[i]) {
-                                speedDataBlocks[i].textContent = `${value} м/с`;
-                            }
-                            if (glassesDataBlocks[i]) {
-                                const { scale, color } =
-                                    getBeaufortScale(value);
-                                glassesDataBlocks[
-                                    i
-                                ].textContent = `${scale} балл`;
-                                glassesDataBlocks[i].style.backgroundColor =
-                                    color;
-                            }
-                        });
-
-                        maxGusts.forEach((value, i) => {
-                            if (gustsDataBlocks[i]) {
-                                gustsDataBlocks[
-                                    i
-                                ].textContent = ` ${value} м/с`;
-                            }
-                        });
+                        function renderForecast(dataArray) {
+                            const speedEl = document.querySelector("#speed");
+                            const windEl = document.querySelector("#wind");
+                            const glassesEl =
+                                document.querySelector("#glasses");
+                            const daysEl = document.querySelector("#days");
+                            speedEl.innerHTML =
+                                '<div id="speedTitle">Скорость ветра</div>';
+                            windEl.innerHTML =
+                                '<div class="gustsTitle">Порыв ветра</div>';
+                            glassesEl.innerHTML = "Шкала Бофорта(Балы)";
+                            daysEl.innerHTML = "";
+                            dataArray.forEach((item, index) => {
+                                const dayLabel = `День ${index + 1}`;
+                                const speedItem = createDataBlocks(
+                                    "speedBlock",
+                                    `${item.speed} м/с`
+                                );
+                                const windItem = createDataBlocks(
+                                    "windBlock",
+                                    `${item.wind} м/с`
+                                );
+                                const glassesItem = createDataBlocks(
+                                    "glassesBlock",
+                                    `${item.scale} балл`,
+                                    `${item.color}`
+                                );
+                                const dayLi = document.createElement("li");
+                                dayLi.textContent = dayLabel;
+                                speedEl.appendChild(speedItem);
+                                windEl.appendChild(windItem);
+                                glassesEl.appendChild(glassesItem);
+                                daysEl.appendChild(dayLi);
+                            });
+                        }
                     });
             } else {
                 resultField.textContent = "Такого міста немає, оберіть інше";
