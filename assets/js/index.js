@@ -1,7 +1,7 @@
 const input = document.querySelector("#inpt");
 const resultField = document.querySelector("#result");
 const searchBtn = document.querySelector("#searchBtn");
-const daysBlocks = document.querySelector("#days");
+
 function createDataBlocks(className, text, backgroundColor) {
     const div = document.createElement("div");
     div.className = className;
@@ -51,15 +51,14 @@ function searchTown(e) {
                             const windEl = document.querySelector("#wind");
                             const glassesEl =
                                 document.querySelector("#glasses");
-                            const daysEl = document.querySelector("#days");
+
                             speedEl.innerHTML =
                                 '<div id="speedTitle">Скорость ветра</div>';
                             windEl.innerHTML =
                                 '<div class="gustsTitle">Порыв ветра</div>';
                             glassesEl.innerHTML = "Шкала Бофорта(Балы)";
-                            daysEl.innerHTML = "";
+
                             dataArray.forEach((item, index) => {
-                                const dayLabel = `День ${index + 1}`;
                                 const speedItem = createDataBlocks(
                                     "speedBlock",
                                     `${item.speed} м/с`
@@ -73,14 +72,23 @@ function searchTown(e) {
                                     `${item.scale} балл`,
                                     `${item.color}`
                                 );
-                                const dayLi = document.createElement("li");
-                                dayLi.textContent = dayLabel;
+
                                 speedEl.appendChild(speedItem);
                                 windEl.appendChild(windItem);
                                 glassesEl.appendChild(glassesItem);
-                                daysEl.appendChild(dayLi);
                             });
                         }
+                        const dailyData = maxSpeed.map((speed, index) => {
+                            const gust = maxGusts[index];
+                            const beaufort = getBeaufortScale(speed);
+                            return {
+                                speed,
+                                wind: gust,
+                                scale: beaufort.scale,
+                                color: beaufort.color,
+                            };
+                        });
+                        renderForecast(dailyData);
                     });
             } else {
                 resultField.textContent = "Такого міста немає, оберіть інше";
